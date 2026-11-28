@@ -1,0 +1,6 @@
+{
+  "appId": "dev.puckflare.game",
+  "appName": "Puckflare",
+  "webDir": "www",
+  "android": { "backgroundColor": "#05060d" }
+}

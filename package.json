@@ -1,0 +1,20 @@
+{
+  "name": "puckflare",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "check": "node check.mjs",
+    "serve": "node serve.mjs 8098",
+    "apk": "build-apk.cmd"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "peerjs": "^1.5.5",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.4"
+  }
+}

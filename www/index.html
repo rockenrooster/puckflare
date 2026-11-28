@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#04050c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<title>Puckflare</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #04050c; overflow: hidden; }
+  body, canvas { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// Local server only: sends load info and script errors to the PC's server window (serve.mjs prints them).
+if (!window.Capacitor && location.port) (function () {
+  var s = function (m) { try { navigator.sendBeacon('log', m); } catch (e) {} };
+  s('loaded ' + innerWidth + 'x' + innerHeight + ' ' + location.protocol + ' ' + navigator.userAgent);
+  addEventListener('error', function (e) { s('error ' + e.message + ' @ ' + (e.filename || '') + ':' + e.lineno); });
+  addEventListener('unhandledrejection', function (e) { s('rejection ' + ((e.reason && e.reason.stack) || e.reason)); });
+})();
+</script>
+<script src="peerjs.min.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

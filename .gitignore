@@ -1,0 +1,8 @@
+node_modules/
+# private key for the local https server, made on each PC by serve.mjs
+cert/
+# Netlify CLI link to the site
+.netlify/
+apk/
+backup/
+*.log
